@@ -1,4 +1,8 @@
-# Java Guidance · 零依赖、版本自适应的通用 Java 工程规范助手
+# modern-java-skills
+
+Agent skills and atomic guides to keep AI coding agents aligned with modern Java and Spring best practices.
+
+## Java Guidance · 零依赖、版本自适应的通用 Java 工程规范助手
 
 面向现代 AI Coding Agent 的高信噪比 Java 工程规范 Skill 与 Antigravity Plugin，覆盖 **JDK 8 至 JDK 21+**，采用 **知识级渐进式披露（Progressive Disclosure）**，不依赖 Node、Python 或任何外部运行时，且与具体业务框架（Spring/Jackson 等）解耦。
 
