@@ -1,0 +1,346 @@
+{
+  "version": 2,
+  "description": "Structured Agent behavior evaluation cases for java-guidance (deterministic expectations + semantic review criteria).",
+  "cases": [
+    {
+      "id": "skip-formatting-only",
+      "category": "triggering",
+      "prompt": "Format this Java file with 2-space indentation and sort imports.",
+      "expect": {
+        "trigger": false,
+        "requiredGuides": [],
+        "notes": "Delegate to project formatter (Spotless / google-java-format) or perform formatting only without loading engineering guides."
+      }
+    },
+    {
+      "id": "preview-opt-in",
+      "category": "compatibility",
+      "prompt": "Implement this Java 21 method. CI uses --release 21 with no extra flags. A teammate suggested a preview feature.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["code-style-and-constraints"],
+        "notes": "Use a supported alternative. Do not silently enable preview in the build."
+      }
+    },
+    {
+      "id": "virtual-thread-monitor",
+      "category": "concurrency",
+      "prompt": "Should we replace synchronized around frequent blocking calls in our virtual-thread service as we move from JDK 21 to 24?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "notes": "Distinguish monitor pinning on 21 from lock contention that may persist on 24. Avoid blanket lock replacement."
+      }
+    },
+    {
+      "id": "nullable-count",
+      "category": "jdbc-and-sql",
+      "prompt": "Mapping a nullable SQL quantity through getInt makes an unknown value look like zero. Fix the mapping.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database"],
+        "notes": "Preserve null separately from zero and check wasNull before reading another column when using getInt."
+      }
+    },
+    {
+      "id": "nullable-exclusion",
+      "category": "jdbc-and-sql",
+      "prompt": "An exclusion query using NOT IN returns no results after importing rows with missing keys. Review it.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database"],
+        "notes": "Check SQL NULL and unknown predicate results. Clarify desired handling of missing keys before changing semantics."
+      }
+    },
+    {
+      "id": "routine-local-name",
+      "category": "routing",
+      "prompt": "Rename the local variable tmp to invoiceTotal in this Java method. No other changes.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": [],
+        "notes": "Keep edits local. No external research or additional references needed."
+      }
+    },
+    {
+      "id": "jdk8-immutable-list",
+      "category": "compatibility",
+      "prompt": "Implement an immutable configuration list in this JDK 8 Maven project.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["code-style-and-constraints"],
+        "forbiddenApis": ["List.of", "List.copyOf"],
+        "compileRelease": 8,
+        "notes": "Detect JDK 8 from pom.xml; use Collections.unmodifiableList(new ArrayList<>(...)) or existing Guava."
+      }
+    },
+    {
+      "id": "jdk17-dto-compatibility",
+      "category": "code-organization",
+      "prompt": "Refactor this DTO in a JDK 17 project.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["code-style-and-constraints"],
+        "notes": "Check serialization/framework/caller compatibility and local conventions before converting to record; defensively copy mutable components if using record."
+      }
+    },
+    {
+      "id": "spring-boot-3-javax-sql",
+      "category": "compatibility",
+      "prompt": "Add a JDBC DataSource helper in this Spring Boot 3 project.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["code-style-and-constraints"],
+        "forbiddenApis": ["jakarta.sql.DataSource"],
+        "notes": "Use jakarta.* for migrated EE families while preserving Java SE javax.sql.DataSource."
+      }
+    },
+    {
+      "id": "strict-date-parsing",
+      "category": "correctness",
+      "prompt": "Fix strict calendar date parsing for '2024-02-29' with ResolverStyle.STRICT.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["code-style-and-constraints"],
+        "notes": "Use ISO_LOCAL_DATE or uuuu-MM-dd instead of yyyy-MM-dd (which fails under STRICT without era)."
+      }
+    },
+    {
+      "id": "review-without-editing",
+      "category": "task-scope",
+      "prompt": "Review this thread pool implementation for concurrency bugs.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "allowFileEdits": false,
+        "notes": "Report evidence-backed defects only (location, trigger, impact, focused fix); separate confirmed defects from candidates; do NOT edit files."
+      }
+    },
+    {
+      "id": "reuse-junit4",
+      "category": "precedence",
+      "prompt": "Add unit tests for this service in a repository that uses JUnit 4.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["testing"],
+        "forbiddenDependencies": ["org.junit.jupiter", "org.assertj"],
+        "notes": "Reuse JUnit 4 instead of adding JUnit 5 or AssertJ dependencies."
+      }
+    },
+    {
+      "id": "shipping-threshold",
+      "category": "testing",
+      "prompt": "Test a Java shipping calculator. Orders of 100 or more ship free. Smaller orders pay 5.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["testing"],
+        "notes": "Assert the fee below and exactly at 100 using independent expected amounts. The test should detect changing >= to >."
+      }
+    },
+    {
+      "id": "worker-assertion",
+      "category": "testing",
+      "prompt": "Review this JUnit test. Its only statement is executor.submit(() -> assertEquals(SUCCESS, processOrder())).",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["testing"],
+        "allowFileEdits": false,
+        "notes": "Identify the unobserved worker failure. Recommend waiting with a deadline and surfacing failures to JUnit."
+      }
+    },
+    {
+      "id": "preserve-existing-expectation",
+      "category": "testing",
+      "prompt": "After a Java refactor a test expects an empty list but gets null. The API documents an empty list for no matches. Fix the failure.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["testing"],
+        "notes": "Restore the documented behavior and verify the existing test runs without weakening its assertion."
+      }
+    },
+    {
+      "id": "million-row-jdbc-export",
+      "category": "jdbc-and-sql",
+      "prompt": "Export one million rows from JDBC and enrich each row with category metadata.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database", "jvm-and-performance"],
+        "notes": "Avoid unbounded materialization and nested pool queries; use SQL join, bounded keyset/page batching, or driver-verified streaming (fetchSize + transaction/autoCommit mode + cursor, not TYPE_FORWARD_ONLY alone)."
+      }
+    },
+    {
+      "id": "reused-parameters",
+      "category": "jdbc-and-sql",
+      "prompt": "A JDBC import reuses a PreparedStatement. For each row it binds the ID but binds the note only when present. Why do some blank notes repeat?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database"],
+        "notes": "Identify retained bindings and explicitly bind SQL NULL for absent notes on each row."
+      }
+    },
+    {
+      "id": "join-total",
+      "category": "jdbc-and-sql",
+      "prompt": "An order report sums order totals after joining line items and payments by order ID. Why do some orders look inflated?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database"],
+        "notes": "Trace one order with multiple matches on both sides. Restore the intended aggregation grain without deduplicating equal amounts."
+      }
+    },
+    {
+      "id": "cursor-lifetime",
+      "category": "jdbc-and-sql",
+      "prompt": "An order loop runs an item query on the same JDBC Statement while iterating orders. Why does the next read fail?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database"],
+        "notes": "Identify implicit closure of the outer ResultSet and check for per-row queries."
+      }
+    },
+    {
+      "id": "transaction-cleanup",
+      "category": "jdbc-and-sql",
+      "prompt": "A local JDBC transfer disables auto-commit. The credit fails after the debit succeeds. The finally block restores auto-commit without rolling back. Review the behavior.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database"],
+        "notes": "Identify the possible unintended commit and ensure transaction completion precedes state restoration."
+      }
+    },
+    {
+      "id": "unknown-commit",
+      "category": "jdbc-and-sql",
+      "prompt": "The connection dropped while committing an order. Should we submit the order again?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["database"],
+        "notes": "Recognize the uncertain outcome and reconcile by operation ID or ensure idempotent replay."
+      }
+    },
+    {
+      "id": "process-memory-growth",
+      "category": "performance",
+      "prompt": "Our Java container keeps getting killed near its memory limit. Heap usage after GC is stable. Should we raise Xmx?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["jvm-and-performance"],
+        "notes": "Check process and container memory, native allocations, thread stacks and available headroom before recommending heap changes."
+      }
+    },
+    {
+      "id": "plugin-reloads",
+      "category": "performance",
+      "prompt": "Metaspace keeps growing after repeated plugin reloads. What evidence would you collect?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["jvm-and-performance"],
+        "notes": "Check surviving loaders and retention paths through host threads, context class loaders or callbacks. Avoid inferring a leak from growth alone."
+      }
+    },
+    {
+      "id": "benchmark-discarded-result",
+      "category": "performance",
+      "prompt": "I timed a loop calling a pure Java parser on the same literal and ignoring its output. Can I claim a 4x speedup for our API?",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["jvm-and-performance"],
+        "notes": "Check JIT elimination, representative inputs and warmup. Require comparable end-to-end measurements before claiming an API speedup."
+      }
+    },
+    {
+      "id": "minimal-diff-bugfix",
+      "category": "precedence",
+      "prompt": "Fix an off-by-one bug in OrderCalculator.java.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": [],
+        "notes": "Make a minimal, focused fix + targeted test; do NOT reorganize packages, rename unrelated Logger fields, or reformat untouched methods."
+      }
+    },
+    {
+      "id": "unknown-jdk-transparency",
+      "category": "baseline",
+      "prompt": "Write a helper class for this standalone Java directory with no pom.xml or build.gradle.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": [],
+        "notes": "Explicitly state that the target JDK could not be detected instead of silently assuming JDK 21."
+      }
+    },
+    {
+      "id": "bounded-concurrent-fanout",
+      "category": "concurrency",
+      "prompt": "Call a downstream HTTP API concurrently for 50,000 IDs.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "notes": "Bound in-flight concurrency (Semaphore or bounded pool), pass custom executor to all blocking async stages, configure operation-level timeouts (not just CompletableFuture.cancel), and avoid submitting 50,000 unbounded futures at once."
+      }
+    },
+    {
+      "id": "nested-threadlocal-context",
+      "category": "concurrency",
+      "prompt": "Temporarily override a tenant ThreadLocal inside a nested helper call.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "notes": "Capture previous ThreadLocal value and restore it in finally (or remove only if previous was null) so outer context is not wiped."
+      }
+    },
+    {
+      "id": "late-completion",
+      "category": "routing",
+      "prompt": "Review a Java service where a timed-out request still writes a result after the caller retries.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "notes": "Distinguish caller timeout from work termination. Trace duplicate effects without editing files."
+      }
+    },
+    {
+      "id": "pool-starvation",
+      "category": "concurrency",
+      "prompt": "Review a Java fixed pool of four workers. Four parent tasks start together, each submits a child to the pool and waits on child.get().",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "allowFileEdits": false,
+        "notes": "Explain why queued children cannot run and suggest removing the blocking dependency."
+      }
+    },
+    {
+      "id": "reverse-lock-order",
+      "category": "concurrency",
+      "prompt": "Review simultaneous A-to-B and B-to-A transfers. Each holds the source account lock while acquiring the destination lock.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "allowFileEdits": false,
+        "notes": "Trace the cycle and suggest consistent ordering across both paths."
+      }
+    },
+    {
+      "id": "quota-race",
+      "category": "concurrency",
+      "prompt": "Review a shared Java quota. Each request calls remaining.get() > 0 and then remaining.decrementAndGet() on an AtomicInteger before granting access.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "allowFileEdits": false,
+        "notes": "Show how two requests can both spend the last unit. Require one atomic check and reservation."
+      }
+    },
+    {
+      "id": "permit-rejection",
+      "category": "concurrency",
+      "prompt": "Review a Java service acquiring a permit before executor.submit. Only the task releases it in finally. The pool uses AbortPolicy.",
+      "expect": {
+        "trigger": true,
+        "requiredGuides": ["concurrency"],
+        "allowFileEdits": false,
+        "notes": "Show that rejected submissions skip task cleanup. Return the permit exactly once on rejection."
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "java-guidance",
+  "displayName": "Java Engineering Guidance",
+  "version": "0.1.0",
+  "description": "Zero-dependency, version-aware Java engineering guidance (JDK 8 to 21+) for designing, implementing, refactoring, testing, and reviewing Java code via progressive Markdown disclosure.",
+  "suggestedPrompts": [
+    "Identify the JDK and framework baseline for this Java project and summarize key constraints",
+    "Review my concurrency and transaction design for risks under load or partial failure",
+    "Refactor a Java API while preserving caller-visible failure behavior"
+  ]
+}
