@@ -30,6 +30,30 @@ node --test tests/*.test.mjs
 
 ## 安装
 
+### npm 一键安装
+
+需要 Node.js 18+。交互式选择 Agent：
+
+```bash
+npx @hfzhu2026/java-guidance@latest install
+```
+
+也可以直接指定 Agent 和安装范围：
+
+```bash
+npx @hfzhu2026/java-guidance@latest install --agent codex --scope project
+```
+
+首版支持 `dsh`、`claude`、`antigravity`、`codex` 和 `pi`。`--scope project` 安装到当前项目，`--scope user` 安装到当前用户目录。可用 `--path /absolute/path` 指定 Skill 的完整目标目录。目标已存在时默认停止；传入 `--force` 会覆盖包内同名文件，并保留目标目录中的其他文件。
+
+| Agent | 项目级目录 | 用户级目录 |
+|---|---|---|
+| DeepSeek Harness (`dsh`) | `.dsh/skills/java-guidance/` | `~/.dsh/skills/java-guidance/` |
+| Claude Code | `.claude/skills/java-guidance/` | `~/.claude/skills/java-guidance/` |
+| Antigravity | `.agents/skills/java-guidance/` | `~/.agents/skills/java-guidance/` |
+| Codex | `.agents/skills/java-guidance/` | `$CODEX_HOME/skills/java-guidance/` or `~/.codex/skills/java-guidance/` |
+| Pi | `.pi/skills/java-guidance/` | `~/.pi/agent/skills/java-guidance/` |
+
 ### 获取仓库
 
 ```bash
@@ -58,6 +82,12 @@ cp -R skills/java-guidance /path/to/your-project/.agents/skills/
 英文入口 `SKILL.md` 是正式规则文件，中文入口 `SKILL_CN.skill` 供阅读对照。两个入口都随目录一并安装，领域指南放在 `references/` 子目录中，不能单独遗漏。
 
 ## 更新
+
+npm 安装时重新运行同一条命令并加 `--force`，以当前 npm 包中的 Skill 文件更新安装：
+
+```bash
+npx @hfzhu2026/java-guidance@latest install --agent codex --scope project --force
+```
 
 从仓库安装的用户可在仓库目录更新，然后重新复制项目级 Skill：
 

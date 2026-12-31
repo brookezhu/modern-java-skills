@@ -1,0 +1,19 @@
+{
+  "name": "@hfzhu2026/java-guidance",
+  "version": "0.1.0",
+  "description": "Version-aware Java engineering guidance Skill for AI coding agents",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "java-guidance": "./cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "skills/java-guidance",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  }
+}
