@@ -5,10 +5,11 @@
   "license": "MIT",
   "type": "module",
   "bin": {
-    "java-guidance": "./cli.mjs"
+    "java-guidance": "java-guidance"
   },
   "files": [
     "cli.mjs",
+    "java-guidance",
     "skills/java-guidance",
     "README.md",
     "LICENSE"
